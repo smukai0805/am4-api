@@ -11,7 +11,7 @@ function createBlob() {
   return {
     async get(path) {
       const current = values.get(path);
-      return current ? { stream: new Blob([current.text]).stream(), etag: current.etag } : null;
+      return current ? { stream: new Blob([current.text]).stream(), blob: { etag: current.etag } } : null;
     },
     async put(path, text, options = {}) {
       const current = values.get(path);
@@ -672,4 +672,67 @@ test('API-Football quota ledger never allows a configured limit above the 80-req
   const blocked = await store.consumeApiFootballRequest({ path: '/fixtures', limit: 999 });
   assert.equal(blocked.ok, false);
   assert.equal(blocked.limit, 80);
+});
+
+test('parallel API-Football reservations preserve every endpoint count and monitor state', async () => {
+  const blob = createBlob();
+  const day = '2026-10-02';
+  const collector = { checkpoints: { notion: 'cursor-1' }, notBefore: {}, cursors: {} };
+  await blob.put(siteMonitorPath('state.json'), JSON.stringify({
+    collector,
+    apiFootballUsage: { day, requests: 40, byPath: { '/fixtures': 40 } },
+  }));
+  const paths = ['/fixtures/events', '/players', '/players/profiles', '/standings'];
+  const stores = paths.map(() => createSiteMonitorStore({
+    blob, now: () => new Date(`${day}T12:00:00.000Z`),
+  }));
+
+  const results = await Promise.all(stores.map((store, index) => (
+    store.consumeApiFootballRequest({ path: `${paths[index]}?id=1` })
+  )));
+
+  assert.equal(results.filter((result) => result.ok).length, 4);
+  const persisted = await stores[0].readState();
+  assert.deepEqual(persisted.value.apiFootballUsage, {
+    day, requests: 44,
+    byPath: { '/fixtures': 40, ...Object.fromEntries(paths.map((path) => [path, 1])) },
+  });
+  assert.deepEqual(persisted.value.collector, collector);
+  assert.ok(persisted.etag);
+});
+
+test('parallel API-Football reservations at 79 grant only the final request', async () => {
+  const blob = createBlob();
+  const day = '2026-10-02';
+  await blob.put(siteMonitorPath('state.json'), JSON.stringify({
+    apiFootballUsage: { day, requests: 79, byPath: { '/fixtures': 79 } },
+  }));
+  const stores = Array.from({ length: 4 }, () => createSiteMonitorStore({
+    blob, now: () => new Date(`${day}T12:00:00.000Z`),
+  }));
+
+  const results = await Promise.all(stores.map((store) => (
+    store.consumeApiFootballRequest({ path: '/fixtures/events' })
+  )));
+
+  assert.equal(results.filter((result) => result.ok).length, 1);
+  assert.equal(results.filter((result) => !result.ok).length, 3);
+  assert.deepEqual((await stores[0].readState()).value.apiFootballUsage, {
+    day, requests: 80, byPath: { '/fixtures': 79, '/fixtures/events': 1 },
+  });
+});
+
+test('a durable record without SDK ETag metadata fails before an unconditional write', async () => {
+  let writes = 0;
+  const store = createSiteMonitorStore({
+    blob: {
+      async get() {
+        return { stream: new Blob(['{}']).stream() };
+      },
+      async put() { writes += 1; },
+    },
+  });
+
+  await assert.rejects(store.consumeApiFootballRequest(), /Missing ETag/);
+  assert.equal(writes, 0);
 });

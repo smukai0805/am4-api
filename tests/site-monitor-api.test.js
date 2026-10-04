@@ -21,7 +21,7 @@ function createBlob() {
     values: data,
     async get(path) {
       const entry = data.get(path);
-      return entry ? { stream: new Blob([entry.text]).stream(), etag: entry.etag } : null;
+      return entry ? { stream: new Blob([entry.text]).stream(), blob: { etag: entry.etag } } : null;
     },
     async put(path, text, options = {}) {
       const entry = data.get(path);
