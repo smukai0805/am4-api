@@ -193,6 +193,12 @@ export default async function handler(req, res) {
     return res.status(200).json({ drafts: result.items });
   }
 
+  // AM4 restart: historical articles stay available, but automated generation is
+  // disabled until explicitly re-enabled. Guard before all provider/storage calls.
+  if (process.env.AM4_TRANSFER_NEWS_ENABLED !== 'true') {
+    return res.status(200).json({ paused: true, generatedCount: 0 });
+  }
+
   if (!ANTHROPIC_API_KEY) {
     return res.status(500).json({ error: 'ANTHROPIC_API_KEY が設定されていません' });
   }
