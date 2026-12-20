@@ -5,14 +5,16 @@ const path = require('node:path');
 
 const pages = [
   ['index.html', 'tagnav', null],
-  ['column.html', 'column-index-nav', 'COLUMN'],
-  ['column-20-seasons.html', 'twenty-seasons-nav', '20 Seasons'],
+  ['column.html', 'column-index-nav', 'コラム'],
+  ['column-20-seasons.html', 'twenty-seasons-nav', '特集'],
   ['read-later.html', 'column-index-nav', 'あとで読む'],
 ];
 const expected = [
+  ['ニュース', '/#transfer'],
   ['試合', '/#fixtures'],
-  ['COLUMN', '/column'],
-  ['20 Seasons', '/column/20-seasons'],
+  ['順位表', '/#standings'],
+  ['コラム', '/column'],
+  ['特集', '/column/20-seasons'],
   ['あとで読む', '/read-later'],
 ];
 
@@ -28,10 +30,10 @@ function navigation(file, className) {
 }
 
 function destination(href) {
-  return href === '#fixtures' ? '/#fixtures' : href;
+  return href?.startsWith('#') ? '/' + href : href;
 }
 
-test('every primary navigation keeps the same four labels, order and destinations', () => {
+test('every primary navigation keeps the same six labels, order and destinations', () => {
   for (const [file, className] of pages) {
     assert.deepEqual(navigation(file,className).map(({label,href})=>[label,destination(href)]), expected, file);
   }

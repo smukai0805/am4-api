@@ -72,3 +72,6 @@
   .primary-tabbar{gap:5px;padding-inline:12px;}
   .primary-tabbar a{flex:1 1 0;padding-inline:8px;font-size:11px;letter-spacing:0;}
 }
+
+/* Six accessible destinations remain horizontally scrollable on compact screens. */
+@media(max-width:720px){.primary-tabbar{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.primary-tabbar a{flex:0 0 auto;font-size:14px;padding-inline:12px}.primary-tabbar::-webkit-scrollbar{display:none}}

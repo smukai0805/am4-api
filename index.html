@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM4 Football｜今日の海外サッカー試合日程・結果</title>
 <meta name="description" content="AM4 Football。今日の海外サッカー日程を日本時間で一覧表示。欧州5大リーグ、チャンピオンズリーグ、親善試合の結果はネタバレを避けて確認できます。">
-<meta name="theme-color" content="#060a17">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="AM4 Football">
@@ -712,32 +712,114 @@
 <link rel="stylesheet" href="/night-stage.css?v=20260908-light-ribbons-v3">
 <link rel="stylesheet" href="/reading.css?v=20260908-reading-navigation-v1">
 <link rel="stylesheet" href="/primary-navigation.css?v=20260908-primary-navigation-v1">
+<style>
+/* AM4 editorial redesign — white editorial shell, existing match interactions unchanged. */
+body.primary-navigation-page{background:#f7f7f9;color:#17191e;--am4-topbar-height:62px;--am4-primary-nav-height:52px;--am4-primary-stack-height:114px}
+.primary-navigation-page .topbar,.primary-navigation-page .primary-tabbar{background:#fff;color:#17191e;border-color:#e4e5e9;box-shadow:none;backdrop-filter:none;padding-inline:max(20px,calc((100% - 1180px)/2))}
+.primary-navigation-page .topbar::after{display:none}
+.primary-navigation-page .wordmark{font:900 35px/1 Arial,sans-serif;letter-spacing:-3px;color:#17191e;gap:0}
+.primary-navigation-page .wordmark i{font-style:normal;color:#2462c8}
+.primary-navigation-page .lang{color:#5f6570;font:600 13px/1.4 var(--body)}
+.primary-navigation-page .primary-tabbar{overflow-x:auto;overflow-y:hidden;gap:24px;padding-block:0;scrollbar-width:none}
+.primary-navigation-page .primary-tabbar .tag{flex:0 0 auto;min-height:48px;border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 3px;background:transparent;color:#5f6570;box-shadow:none;font:650 14px/1 var(--body)}
+.primary-navigation-page .primary-tabbar .tag[aria-current],.primary-navigation-page .primary-tabbar .tag.active{border-bottom-color:#2462c8;color:#1853b4;background:transparent}
+.primary-navigation-page .primary-tabbar .tag:hover{color:#1853b4;background:#f5f8ff}
+.primary-navigation-page .primary-tabbar .tag:focus-visible{outline:2px solid #2462c8;outline-offset:-3px}
+.primary-navigation-page main{width:min(100%,1220px);margin:auto;padding:0 20px;background:#f7f7f9}
+.primary-navigation-page main>section.block{background:#fff;color:#17191e;margin:0 0 18px;border:1px solid #e4e5e9;border-radius:8px;padding:24px;min-width:0;scroll-margin-top:130px}
+.primary-navigation-page main>section.block::before,.primary-navigation-page main>section.block::after{display:none}
+.primary-navigation-page .home-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:20px 0 16px}
+.home-heading h1{font-size:clamp(25px,4vw,37px);line-height:1.15;margin:0;letter-spacing:-.05em}
+.home-heading time{color:#5f6570;font-size:13px;white-space:nowrap}
+.primary-navigation-page .block-head,.primary-navigation-page .column-page-head{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e4e5e9}
+.primary-navigation-page .block-title,.primary-navigation-page .column-page-title{color:#17191e;font:750 clamp(23px,3vw,32px)/1.25 var(--body);margin:0;letter-spacing:-.04em}
+.primary-navigation-page .block-title small,.primary-navigation-page .column-page-eyebrow{color:#1853b4;font-size:12px;letter-spacing:.035em}
+.primary-navigation-page .see-all,.primary-navigation-page .column-index-entry{color:#1853b4;font:650 14px/1.4 var(--body)}
+.news-status{font-size:14px;line-height:1.6;color:#5f6570;margin:0}
+.news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.news-card{display:grid;align-content:start;gap:8px;padding:15px 14px;min-height:94px;border:1px solid #e4e5e9;border-radius:6px;min-width:0;background:#fff}
+.news-card:hover,.news-card:focus-visible{border-color:#2462c8;background:#f6f9ff}
+.news-card time,.news-card .news-category{font-size:12px;color:#1853b4;font-weight:650}
+.news-card strong{line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+.news-card p{margin:0;color:#5f6570;font-size:14px;line-height:1.55}
+.editorial-action{min-height:44px;padding:10px 16px;border:1px solid #2462c8;border-radius:5px;color:#1853b4;background:#fff;font-weight:650;cursor:pointer}
+.editorial-action:hover{background:#eef4ff}
+.primary-navigation-page .matchday-intro{margin-bottom:16px;align-items:flex-start}
+.primary-navigation-page .matchday-eyebrow{color:#1853b4;letter-spacing:.04em;font-size:12px}
+.primary-navigation-page .matchday-intro h2{margin:0;color:#17191e;font:750 clamp(23px,3vw,32px)/1.25 var(--body);letter-spacing:-.04em}
+.primary-navigation-page .matchday-intro p{font-size:14px;color:#5f6570;margin-top:5px}
+.primary-navigation-page .matchday-intro .sample-label{display:inline-flex;color:#454c59;border-color:#ccd1d9;background:#f7f7f9}
+.primary-navigation-page .matchday-board{border-radius:8px;background:#0b1429;box-shadow:none;color:#fff}
+.primary-navigation-page .matchday-board .fixture-filter-tab{color:#aebbd2}
+.primary-navigation-page .matchday-board .fixture-filter-tab[aria-pressed="true"]{color:white}
+.primary-navigation-page .matchday-board .data-status,.primary-navigation-page .matchday-list-head{color:#aebbd2}
+.primary-navigation-page .matchday-board .fixture-mode-tab,.primary-navigation-page .matchday-board .fixture-status-tab,.primary-navigation-page .fixture-today-button,.primary-navigation-page .spoiler-toggle{min-height:44px}
+.primary-navigation-page .home-series-link{background:#eef4ff;border:1px solid #dbe5fa;color:#17191e;margin:0 0 14px}.primary-navigation-page .home-series-copy strong,.primary-navigation-page .home-series-copy small,.primary-navigation-page .home-series-edition{color:#1853b4}
+.primary-navigation-page .column-series-feature{margin:0 0 16px;min-height:0;padding:22px;border-radius:6px;background:#102647;color:#fff}
+.primary-navigation-page .column-series-feature-title{font-size:clamp(32px,5vw,50px)}
+.primary-navigation-page .column-series-feature-copy small{font-size:14px}
+.primary-navigation-page .column-section-title,.primary-navigation-page .column-all-link,.primary-navigation-page #column-feed-status,.primary-navigation-page .column-popular-note,.primary-navigation-page .column-page .am4-story-empty{color:#5f6570;font-size:13px}
+.primary-navigation-page .column-featured-card,.primary-navigation-page .column-latest-card{--column-accent:#2462c8;background:#fff;border:1px solid #e4e5e9;border-left:2px solid #2462c8;box-shadow:none;color:#17191e;min-height:0;border-radius:6px}
+.primary-navigation-page .column-featured-card::before,.primary-navigation-page .column-featured-card::after{display:none}
+.primary-navigation-page .column-featured-card:hover,.primary-navigation-page .column-latest-card:hover{background:#f5f8ff;border-color:#2462c8;transform:none}
+.primary-navigation-page .column-featured-title,.primary-navigation-page .column-latest-title{color:#17191e;font:750 clamp(18px,2.5vw,25px)/1.4 var(--body);letter-spacing:-.03em}
+.primary-navigation-page .column-featured-copy{min-height:0}
+.primary-navigation-page .column-featured-summary,.primary-navigation-page .column-latest-summary,.primary-navigation-page .column-featured-meta,.primary-navigation-page .column-latest-date,.primary-navigation-page .column-latest-meta{color:#5f6570;font-size:14px}
+.primary-navigation-page .column-article-category{color:#1853b4;font-size:12px}
+.primary-navigation-page .column-page .column-search{background:#fff;border-color:#ccd1d9;color:#444c58;box-shadow:none}
+.primary-navigation-page .column-search input{color:#17191e}
+.primary-navigation-page .column-page .column-tag-chip,.primary-navigation-page .column-page .column-active-tag,.primary-navigation-page .column-load-more,.primary-navigation-page .column-featured-save{background:#fff;color:#1853b4;border:1px solid #ccd1d9;box-shadow:none;min-height:44px}
+.primary-navigation-page .column-popular-rank{color:#1853b4}
+.primary-navigation-page .column-popular-title,.primary-navigation-page .column-popular-card{color:#17191e}
+.primary-navigation-page .column-popular-card:hover,.primary-navigation-page .column-popular-card:focus-visible{color:#1853b4;background:#f5f8ff}
+.primary-navigation-page #favorites{background:#101b30;color:#fff}
+.primary-navigation-page #favorites .block-title{color:#fff}
+.primary-navigation-page #favorites .block-title small,.primary-navigation-page #favorites .see-all{color:#c5d7ff}
+.primary-navigation-page footer{color:#5f6570}
+.standings-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.standings-tools select{min-height:44px;max-width:100%;border:1px solid #ccd1d9;border-radius:5px;background:#fff;padding:8px 12px;font:inherit;color:#17191e}
+.standings-scroll{overflow-x:auto}
+.standings-table{border-collapse:collapse;width:100%;min-width:350px;font-size:14px;text-align:right}
+.standings-table th,.standings-table td{padding:11px 9px;border-bottom:1px solid #e4e5e9;font-variant-numeric:tabular-nums}
+.standings-table th:nth-child(2),.standings-table td:nth-child(2){text-align:left}
+.standings-table th{color:#5f6570;font-weight:650}
+@media(max-width:680px){.primary-navigation-page main{padding:0 12px}.primary-navigation-page main>section.block{padding:15px 12px;margin-bottom:12px}.primary-navigation-page .primary-tabbar{padding-inline:14px;gap:17px}.primary-navigation-page .primary-tabbar .tag{font-size:14px}.primary-navigation-page .home-heading{padding:16px 2px 12px}.news-list{grid-template-columns:1fr;gap:7px}.news-card{min-height:0;padding:10px 12px}.news-card p{display:none}.primary-navigation-page .matchday-board .fixture-mode-tab{min-width:55px;padding-inline:9px}.primary-navigation-page .matchday-board .fixture-status-tab{padding-inline:7px}.primary-navigation-page .matchday-board .fixture-today-button{padding-inline:7px}.primary-navigation-page .column-series-feature{padding:18px}.primary-navigation-page .matchday-intro .sample-label{font-size:10px;max-width:105px}.primary-navigation-page .matchday-intro{gap:8px}.primary-navigation-page .column-featured-title,.primary-navigation-page .column-latest-title{font-size:19px}}
+@media(max-width:400px){.primary-navigation-page .matchday-quicktools,.primary-navigation-page .matchday-toolbar{flex-wrap:wrap;gap:8px}.primary-navigation-page .matchday-quicktools .fixture-status-tabs{flex-wrap:wrap}}
+</style>
 </head>
-<body class="primary-navigation-page">
+<body class="primary-navigation-page editorial-home">
 
 <div class="topbar">
   <a class="wordmark" href="/" aria-label="AM4 Football ホーム">
-    <img src="/am4-logo.png" alt="AM4">
-    <small>Football</small>
+    AM4<i>.</i>
   </a>
   <div class="lang">日本語</div>
 </div>
 
   <nav class="tagnav tagnav-wrap primary-tabbar" aria-label="主要ナビゲーション">
+    <a class="tag" href="#transfer">ニュース</a>
     <a class="tag" href="#fixtures">試合</a>
-    <a class="tag" id="column-nav-link" href="/column" data-section="lead-story">COLUMN</a>
-    <a class="tag" href="/column/20-seasons">20 Seasons</a>
+    <a class="tag" href="#standings">順位表</a>
+    <a class="tag" id="column-nav-link" href="/column" data-section="lead-story">コラム</a>
+    <a class="tag" href="/column/20-seasons">特集</a>
     <a class="tag" href="/read-later">あとで読む</a>
   </nav>
 
 <main>
+<div class="home-heading"><h1>AM4 Football</h1><time id="home-edition"></time></div>
+<section class="block" id="transfer" aria-labelledby="news-title">
+  <div class="block-head"><h2 class="block-title" id="news-title">最新ニュース</h2><span class="see-all">移籍情報</span></div>
+  <p id="news-status" class="news-status" role="status">ニュースを読み込んでいます。</p>
+  <div class="news-list" id="news-list"></div>
+  <button type="button" class="editorial-action" id="news-retry" hidden>再読み込み</button>
+</section>
 <section class="block quick-fixtures matchday-home" id="fixtures" aria-labelledby="today-fixtures-title">
   <div class="matchday-shell">
     <div class="matchday-intro">
       <div>
         <span class="matchday-eyebrow"><i></i> AM4 FOOTBALL · MATCHDAY</span>
-        <h1 id="today-fixtures-title">MATCH <span>CENTRE</span></h1>
-        <p>今日、何を見る？ 世界の試合を日本時間で。<br>試合の先にある物語まで、AM4で。</p>
+        <h2 id="today-fixtures-title">試合日程・結果</h2>
+        <p>キックオフ時刻は日本時間で表示</p>
       </div>
       <span class="sample-label" id="fixtures-source">読み込み中</span>
     </div>
@@ -784,6 +866,16 @@
   </div>
 </section>
 
+<section class="block" id="standings" aria-labelledby="standings-title">
+  <div class="block-head"><h2 class="block-title" id="standings-title">順位表</h2></div>
+  <form class="standings-tools" id="standings-form">
+    <label for="standings-league">リーグ</label>
+    <select id="standings-league"><option>プレミアリーグ</option><option>ラ・リーガ</option><option>セリエA</option><option>ブンデスリーガ</option><option>リーグ・アン</option></select>
+    <button type="submit" class="editorial-action">順位表を見る</button>
+  </form>
+  <p id="standings-status" class="news-status" role="status">リーグを選択して順位表を表示できます。</p>
+  <div class="standings-scroll" id="standings-result"></div>
+</section>
 <section class="block for-you" id="favorites" aria-labelledby="for-you-title">
   <div class="block-head">
     <h2 class="block-title" id="for-you-title"><small>Your Favourites</small>お気に入りのクラブ・リーグ・選手</h2>
@@ -797,7 +889,7 @@
   <header class="column-page-head">
     <div>
       <p class="column-page-eyebrow">The match is only the beginning.</p>
-      <h2 class="column-page-title" id="lead-story-title">AM4 COLUMN</h2>
+      <h2 class="column-page-title" id="lead-story-title">独自コラム</h2>
     </div>
     <a class="column-index-entry" href="/column">COLUMNを一覧で探す →</a>
   </header>
@@ -860,17 +952,7 @@
   </section>
 </section>
 
-<section class="block" id="transfer">
-  <div class="block-head">
-    <h2 class="block-title"><small>Transfer Desk</small>移籍情報</h2>
-    <span class="see-all">AM4編集部</span>
-  </div>
-  <article class="transfer-updating" aria-live="polite">
-    <small>AM4 TRANSFER DESK</small>
-    <h3>移籍の動きを、確かな情報から。</h3>
-    <p>確認できた情報だけを、AM4の基準でお届けします。</p>
-  </article>
-</section>
+
 
 </main>
 
@@ -1440,6 +1522,84 @@
       document.getElementById('column-feed-retry').hidden = !failed;
       if (failed) console.warn('Editorial content unavailable.', 'stories', result[0].reason);
     }
+
+
+    // The new front page consumes published transfer news only. It never invents scores or news.
+    const newsStatus = document.getElementById('news-status');
+    const newsList = document.getElementById('news-list');
+    const newsRetry = document.getElementById('news-retry');
+    async function loadHomeNews(){
+      newsRetry.hidden = true;
+      newsRetry.disabled = true;
+      newsStatus.textContent = 'ニュースを読み込んでいます。';
+      try {
+        const items = await loadArticleType('transfer_news', { pageSize: 6 });
+        const sorted = items.filter(a => a && a.id && a.title).sort((a,b) => (Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));
+        newsList.replaceChildren();
+        for(const article of sorted.slice(0, 6)){
+          const card = document.createElement('a'); card.className = 'news-card';
+          card.href = '/article.html?id=' + encodeURIComponent(article.id);
+          const date = document.createElement('time'); date.textContent = articleDate(article) || '移籍情報';
+          const title = document.createElement('strong'); title.textContent = article.title;
+          const summary = document.createElement('p'); summary.textContent = storySummary(article); summary.hidden = !summary.textContent;
+          card.append(date,title,summary); newsList.append(card);
+        }
+        newsStatus.textContent = sorted.length ? '' : '現在公開されている移籍ニュースはありません。';
+      } catch (_) {
+        newsList.replaceChildren(); newsStatus.textContent = 'ニュースを取得できませんでした。';
+        newsRetry.hidden = false;
+      } finally { newsRetry.disabled = false; }
+    }
+    newsRetry.addEventListener('click', loadHomeNews);
+    loadHomeNews();
+    const edition = document.getElementById('home-edition');
+    edition.dateTime = AM4FootballData.tokyoDateKey(new Date());
+    edition.textContent = new Intl.DateTimeFormat('ja-JP', {timeZone:'Asia/Tokyo',month:'long',day:'numeric',weekday:'short'}).format(new Date());
+    // Only load standings at a reader's request; one competition per API call.
+    const standingsForm = document.getElementById('standings-form');
+    const standingsLeague = document.getElementById('standings-league');
+    const standingsStatus = document.getElementById('standings-status');
+    const standingsResult = document.getElementById('standings-result');
+    const standingsCache = new Map();
+    let standingRequest = 0;
+    standingsLeague.addEventListener('change', () => {
+      ++standingRequest;
+      standingsStatus.textContent = '順位表を見るを押して表示してください。';
+      standingsResult.replaceChildren();
+    });
+    standingsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const request = ++standingRequest;
+      const league = standingsLeague.value;
+      standingsResult.replaceChildren();
+      standingsStatus.textContent = '順位表を読み込んでいます。';
+      try {
+        let data = standingsCache.get(league);
+        if (!data) data = await client.standings({competition:league});
+        if(request !== standingRequest || league !== standingsLeague.value) return;
+        if(data?.errors) throw new Error('standings unavailable');
+        if(!data?.standingsAvailable || !Array.isArray(data.standings) || !data.standings.length) {
+          standingsStatus.textContent = '現在、順位表のデータはありません。'; return;
+        }
+        standingsCache.set(league,data);
+        const table = document.createElement('table'); table.className = 'standings-table';
+        const head = table.createTHead().insertRow();
+        for(const label of ['順位','クラブ','試合','得失点','勝点']){
+          const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; head.append(th);
+        }
+        const body = table.createTBody();
+        for(const row of data.standings){
+          const tr=body.insertRow();
+          for(const value of [row.rank,row.club,row.played,row.goalsDiff,row.points]){
+            tr.insertCell().textContent = value == null ? '—' : String(value);
+          }
+        }
+        standingsResult.replaceChildren(table);
+        standingsStatus.textContent = league + (data.season ? ' · ' + data.season + '/' + String(data.season+1).slice(-2) : '');
+      } catch (_) {
+        if(request === standingRequest && league === standingsLeague.value) standingsStatus.textContent = '順位表を取得できませんでした。再度お試しください。';
+      }
+    });
 
     bindColumnDiscovery();
     document.getElementById('column-feed-retry').addEventListener('click', () => {
